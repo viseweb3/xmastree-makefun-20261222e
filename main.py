@@ -1,11 +1,27 @@
-"""One Line: The Christmas Tree's Complaint on Christmas Morning — one line, written exactly, no trailing newline."""
+"""Christmas tree complaint: gratitude owed, curb received."""
+
+from pathlib import Path
 import os
 
-# The complaint itself: one night of holding everything, then the curb.
-ENTRY = "I held your crooked star, 214 ornaments and the cat's entire weight all night, and somehow I'm still the one taken to the curb in January."
-assert 1 <= len(ENTRY) <= 200, len(ENTRY)
+# The tree carried the whole celebration and still gets evicted in January.
+COMPLAINT_TEXT = (
+    "I held your crooked star, 214 ornaments and the cat's entire weight "
+    "all night, and somehow I'm still the one taken to the curb in January."
+)
+CHARACTER_CAP = 200
 
-out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(out, exist_ok=True)
-with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-    f.write(ENTRY)
+
+def main() -> None:
+    """Confirm the complaint fits its limit before writing it out."""
+    if not 1 <= len(COMPLAINT_TEXT) <= CHARACTER_CAP:
+        raise ValueError(
+            f"complaint is {len(COMPLAINT_TEXT)} chars, cap is {CHARACTER_CAP}"
+        )
+    destination = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    destination.mkdir(parents=True, exist_ok=True)
+    # The complaint stands alone: a single line, no trailing newline.
+    (destination / "entry.txt").write_text(COMPLAINT_TEXT, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
