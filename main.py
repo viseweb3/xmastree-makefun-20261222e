@@ -12,7 +12,11 @@ CHARACTER_CAP = 200
 
 
 def main() -> None:
-    """Confirm the complaint fits its limit before writing it out."""
+    """Confirm the complaint fits its limit before writing it out.
+
+    The tree has suffered enough; an over-long complaint should fail
+    here, in private, rather than in front of the judges.
+    """
     if not 1 <= len(COMPLAINT_TEXT) <= CHARACTER_CAP:
         raise ValueError(
             f"complaint is {len(COMPLAINT_TEXT)} chars, cap is {CHARACTER_CAP}"
